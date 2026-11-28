@@ -1,0 +1,18 @@
+[Unit]
+Description=SenseVoice STT (OpenAI-compatible adapter)
+After=network.target
+
+[Service]
+User=administrator
+WorkingDirectory=/home/administrator/sensevoice
+Environment=SV_MODEL_DIR=/home/administrator/sensevoice/models/sv-model
+Environment=SV_ASR_TYPE=sensevoice
+Environment=SV_WORKERS=1
+Environment=SV_API_KEY=sk-CHANGE-ME-your-random-key
+ExecStart=/home/administrator/sensevoice/venv/bin/uvicorn app:app --host 172.18.0.1 --port 8010 --workers 1
+MemoryMax=550M
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

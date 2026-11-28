@@ -1,0 +1,20 @@
+gcp.example.com, :80 {
+	encode gzip
+
+	header {
+		-Access-Control-Allow-Credentials
+	}
+
+	@preflight method OPTIONS
+	respond @preflight 204
+
+	# STT 转写端点（OpenAI 兼容），鉴权由后端 SV_API_KEY 校验
+	handle_path /stt/* {
+		reverse_proxy 172.18.0.1:8010
+	}
+
+	handle {
+		root * /srv
+		file_server
+	}
+}
